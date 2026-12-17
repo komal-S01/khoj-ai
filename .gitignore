@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.env
+
+# Downloaded InsightFace models (auto-downloaded on first backend start)
+app/ml/models/
+
+# Node / frontend
+node_modules/
+dist/
+.vercel
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
