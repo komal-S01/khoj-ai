@@ -1,15 +1,10 @@
-import insightface
 import numpy as np
 from PIL import Image
 import io
-import os
 
-# Path to InsightFace models
-MODEL_DIR = os.path.join(os.path.dirname(__file__), "models", "insightface")
+from app.ml.model_loader import get_face_app
 
-# Initialize the model
-app = insightface.app.FaceAnalysis(name="antelopev2", root=MODEL_DIR)
-app.prepare(ctx_id=0, det_size=(640, 640))
+app = get_face_app()
 
 
 def detect_and_crop(image_bytes):

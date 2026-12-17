@@ -57,7 +57,7 @@ pip install -r app/requirements.txt
 uvicorn app.main:app --reload        # run from the repository root
 ```
 
-On first start the InsightFace `antelopev2` models (~350 MB) are downloaded automatically into `app/ml/models/`.
+On first start the InsightFace `buffalo_s` model (~120 MB) is downloaded automatically into `app/ml/models/`. Set `FACE_MODEL=buffalo_l` or `antelopev2` for higher accuracy on a bigger server, then re-run `generate_metadata.py`.
 
 To rebuild the gallery embeddings after adding photos to `app/gallery/<Person Name>/`:
 
@@ -77,7 +77,7 @@ npm run dev
 ## ☁️ Deployment
 
 - **Frontend → Vercel**: import the repo, set *Root Directory* to `khoj-light-path`, add env var `VITE_API_URL` = your backend URL.
-- **Backend → Hugging Face Spaces (Docker)** or Render/Railway using the included `Dockerfile`. Set `ALLOWED_ORIGINS` to your Vercel URL (any `*.vercel.app` is allowed by default).
+- **Backend → Render (free)**: Render dashboard → *New* → *Blueprint* → pick this repo. `render.yaml` sets everything up. Any `*.vercel.app` site is allowed by CORS; add other domains to `ALLOWED_ORIGINS`. A `Dockerfile` is also included for Docker hosts.
 
 The backend cannot run on Vercel: the face models are too large for serverless functions.
 

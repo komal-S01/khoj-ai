@@ -14,7 +14,7 @@ def load_gallery_embeddings():
     embeddings_path = os.path.join(GALLERY_PATH, "face_embeddings.npy")
 
     if not os.path.exists(metadata_path) or not os.path.exists(embeddings_path):
-        print(f"❌ No metadata.json or embeddings.npy found in {GALLERY_PATH}")
+        print(f"[WARN] No metadata.json or embeddings.npy found in {GALLERY_PATH}")
         return
 
     with open(metadata_path, "r") as f:
@@ -26,4 +26,4 @@ def load_gallery_embeddings():
         name = person.get("name", f"person_{idx}")
         face_db[name] = embeddings[idx]
 
-    print(f"✅ Loaded {len(face_db)} gallery faces into memory from {GALLERY_PATH}")
+    print(f"[INFO] Loaded {len(face_db)} gallery faces into memory from {GALLERY_PATH}")

@@ -6,7 +6,6 @@ from fastapi.responses import JSONResponse
 from PIL import Image
 import io
 import cv2
-import insightface
 
 router = APIRouter()
 
@@ -36,25 +35,9 @@ if embeddings is not None and len(metadata_list) == embeddings.shape[0]:
 else:
     face_db = []
 
-# Load InsightFace antelopev2 for multi-face detection (includes 2d106 landmarks)
-MODEL_DIR = os.path.join(APP_DIR, "ml", "models", "insightface")
-
-
-def ensure_antelopev2(root):
-    """Download antelopev2 on first run and fix the zip's nested folder layout."""
-    import shutil
-    from insightface.utils.storage import ensure_available
-    model_path = ensure_available("models", "antelopev2", root=root)
-    nested = os.path.join(model_path, "antelopev2")
-    if os.path.isdir(nested):
-        for f in os.listdir(nested):
-            shutil.move(os.path.join(nested, f), os.path.join(model_path, f))
-        os.rmdir(nested)
-
-
-ensure_antelopev2(MODEL_DIR)
-app = insightface.app.FaceAnalysis(name="antelopev2", root=MODEL_DIR)
-app.prepare(ctx_id=-1, det_size=(640, 640))
+# Load the face model once (buffalo_s by default, see app/ml/model_loader.py)
+from app.ml.model_loader import get_face_app
+app = get_face_app()
 
 def capture_from_camera(camera_index=0):
     cap = cv2.VideoCapture(camera_index)

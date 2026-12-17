@@ -1,0 +1,19 @@
+# Render Blueprint for the Khoj AI backend (FastAPI + InsightFace buffalo_s)
+# Render dashboard > New > Blueprint > pick this repo
+services:
+  - type: web
+    name: khoj-backend
+    runtime: python
+    plan: free
+    rootDir: .
+    buildCommand: pip install -r app/requirements.txt && python -c "from app.ml.model_loader import _ensure_model, MODEL_NAME, MODEL_ROOT; _ensure_model(MODEL_NAME, MODEL_ROOT)"
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: FACE_MODEL
+        value: buffalo_s
+      - key: ALLOWED_ORIGINS
+        value: http://localhost:8080
+      # Any *.vercel.app site is allowed by default (see app/main.py)

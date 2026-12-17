@@ -2,7 +2,6 @@ import os
 import json
 import numpy as np
 from PIL import Image
-import insightface
 
 # ---- USER-DEFINED CUSTOM INFO ----
 # Map folder name to your actual info string:
@@ -47,22 +46,23 @@ GALLERY_DIR = os.path.join(BASE_DIR, "gallery")
 METADATA_PATH = os.path.join(GALLERY_DIR, "metadata.json")
 EMBEDDINGS_PATH = os.path.join(GALLERY_DIR, "face_embeddings.npy")
 
-# Load InsightFace model
-MODEL_DIR = os.path.join(BASE_DIR, "ml", "models", "insightface")  # Adjust if needed
-app = insightface.app.FaceAnalysis(name="antelopev2", root=MODEL_DIR)
-app.prepare(ctx_id=-1, det_size=(640, 640))  # ctx_id=-1 for CPU only
+# Load the same InsightFace model the API uses (see app/ml/model_loader.py)
+import sys
+sys.path.insert(0, os.path.dirname(BASE_DIR))  # repo root, so "app" is importable
+from app.ml.model_loader import get_face_app
+app = get_face_app()
 
 def generate_embeddings():
     metadata = []
     embeddings = []
     index_counter = 0
 
-    for person_name in os.listdir(GALLERY_DIR):
+    for person_name in sorted(os.listdir(GALLERY_DIR)):
         person_folder = os.path.join(GALLERY_DIR, person_name)
         if not os.path.isdir(person_folder):
             continue
 
-        for img_file in os.listdir(person_folder):
+        for img_file in sorted(os.listdir(person_folder)):
             img_path = os.path.join(person_folder, img_file)
 
             if not img_file.lower().endswith(('.jpg', '.jpeg', '.png')):
